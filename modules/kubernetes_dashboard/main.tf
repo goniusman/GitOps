@@ -23,42 +23,51 @@ resource "kubernetes_namespace" "dashboard" {
 
 
 # Helm chart installs the dashboard stack AND manages namespace creation
+
+
 resource "helm_release" "kubernetes_dashboard" {
   name       = "kubernetes-dashboard"
-  repository = "https://kubernetes-retired.github.io/dashboard"
+  repository = "https://kubernetes-retired.github.io/dashboard/"
   chart      = "kubernetes-dashboard"
   version    = "7.14.0"
 
   namespace        = "kubernetes-dashboard"
   create_namespace = true
 
-  # Increase timeout from 300s (default) to 600s (10 minutes)
-  timeout = 600
+  timeout = 900
   wait    = true
 
-  # Force updates to handle residual resources
-  force_update    = true
+  # atomic = true
+
   cleanup_on_fail = true
+
+  force_update = false
+
+  # Use the chart's default values initially.
+  # Avoid unsupported login-skipping arguments.
 
   values = [
     yamlencode({
       auth = {
         skip = true
       }
-      api = {
-        dashboardOptions = {
-          readOnly = false
-        }
-        containers = {
-          args = [
-            "--enable-skip-login",
-            "--enable-insecure-login"
-          ]
-        }
-      }
+      # api = {
+      #   dashboardOptions = {
+      #     readOnly = false
+      #   }
+      #   containers = {
+      #     args = [
+      #       # "--enable-skip-login",
+      #       "--enable-insecure-login"
+      #     ]
+      #   }
+      # }
     })
   ]
+
 }
+
+
 
 # 1. Admin Service Account
 resource "kubernetes_service_account" "admin_user" {

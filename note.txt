@@ -1,8 +1,5 @@
 ./scripts/trace-pod.sh book-76586bfd9d-pn98v bookverse
 
-
-
-
 terraform validate
 terraform init
 terraform init -reconfigure
@@ -18,9 +15,6 @@ terraform apply
 >>>>>> Remove or move it
 terraform state rm module.eks.kubernetes_namespace.bookverse
 
-
-
-
 dev/infrastructure
 Terraform State
 ──────────────────────────
@@ -35,7 +29,6 @@ S3
 RDS
 Redis
 
-
 dev/platform
 Terraform State
 ──────────────────────────
@@ -46,6 +39,14 @@ Metrics
 Dashboard
 ArgoCD
 Applications
+
+
+>>>>>>> Typical workflow:
+terraform init
+terraform fmt -check
+terraform validate
+terraform plan -out=tfplan
+terraform apply tfplan
 
 
 ===================================== Floci mocked
@@ -67,15 +68,13 @@ terraform destroy -var="use_floci=true" -target=module.argocd
 terraform destroy -var="use_floci=true" -target=module.istio
 terraform destroy -var="use_floci=true"
 
-
-
 ===================================== Real AWS
 >>>>>>>>> First
 cd environments/dev/infrastructure
 terraform init -reconfigure
 terraform apply -var="use_floci=false" -auto-approve
 
->>>>> second
+>>>>>>>>> second
 cd environments/dev/platform
 terraform init -reconfigure
 terraform apply -var="use_floci=false" -auto-approve
@@ -87,14 +86,5 @@ terraform destroy -var="use_floci=false" -auto-approve
 terraform destroy -var="use_floci=false" -target=module.argocd
 terraform destroy -var="use_floci=false" -target=module.istio
 terraform destroy -var="use_floci=false"
-
-
-
-
-
-
-
-
-
 
 

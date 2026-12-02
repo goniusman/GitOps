@@ -17,9 +17,18 @@ fi
 case "$1" in
     up)
         echo "=== [UP] Deploying Infrastructure to Floci ==="
-        
+
+        echo "--> Starting Floci..."
+        if command -v floci &> /dev/null; then
+            floci start
+        else
+            echo "Warning: 'floci' command not found in PATH" >&2
+            exit 1
+        fi
+
         echo "--> Initializing Terraform..."
-        terraform init 
+        # terraform init 
+        terraform init -reconfigure
         
         echo "--> Generating execution plan..."
         terraform plan -var="use_floci=true"
